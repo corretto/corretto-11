@@ -268,7 +268,7 @@ project(':prebuild') {
         dependsOn generateJdkCacerts
         // Default password for JSSE key store
         def keystore_password = "changeit"
-        commandLine 'keytool', '-importkeystore', '-noprompt',
+        commandLine "${System.getProperty('java.home')}/bin/keytool", '-importkeystore', '-noprompt',
                 '-srckeystore', "$rootDir/amazon-cacerts",
                 '-srcstorepass', keystore_password,
                 '-destkeystore', caCerts,
